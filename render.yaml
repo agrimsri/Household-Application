@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: household-backend-web
+    env: python
+    repo: https://github.com/23f3002782/Household-Services-23f3002782
+    branch: main
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "gunicorn -w 4 -b 0.0.0.0:$PORT 'app:app'"
+    workingDirectory: backend
+
+  - type: worker
+    name: household-celery-worker
+    env: python
+    repo: https://github.com/23f3002782/Household-Services-23f3002782
+    branch: main
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "celery -A app.celery worker --loglevel=info"
+    workingDirectory: backend
+
+  - type: worker
+    name: household-celery-beat
+    env: python
+    repo: https://github.com/23f3002782/Household-Services-23f3002782
+    branch: main
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "celery -A app.celery beat --loglevel=info"
+    workingDirectory: backend
